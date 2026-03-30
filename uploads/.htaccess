@@ -1,0 +1,17 @@
+# Allow image files only
+
+<FilesMatch "\.(jpg|jpeg|png|gif)$">
+Order Allow,Deny
+Allow from all
+</FilesMatch>
+
+# Deny access to all other files
+
+<FilesMatch "^(?!._\.(jpg|jpeg|png|gif)$)._$">
+Order Allow,Deny
+Deny from all
+</FilesMatch>
+
+# Prevent directory browsing
+
+Options -Indexes
